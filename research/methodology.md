@@ -1,6 +1,6 @@
 # Bharat AI Index (BAIX): Index Methodology
 
-**Version 1.3 · 23 November 2026**
+**Version 1.4 · 1 December 2026**
 Author: Harsha Patyal · Repository: github.com/Harshapp45/india-pure-ai-index · Live index: harshapp45.github.io/india-pure-ai-index
 
 > For research and educational purposes only. Not investment advice. The index is not affiliated with NSE, BSE or any index provider.
@@ -30,7 +30,7 @@ It deliberately **excludes** companies that benefit from AI only indirectly, suc
 - **Base-date freeze:** the constituents, AI scores, free float and share counts were saved on 13 November 2026 (`data/frozen/2026-11-13/`). The base-date weights, index shares and divisor were then calculated from the 13 November closing prices and saved in the same folder. The calculation refuses to overwrite a freeze, so published history cannot be rewritten.
 - **Base date vs public launch:** calculation runs from the base date. The public launch follows once documentation is complete. No rule was changed after performance became visible.
 - **End-of-day index:** BAIX is calculated once per trading day from closing prices. It is not a real-time index. Real-time calculation would need a licensed data feed and matters only once products track the index (Nifty AI Catalysts is also end-of-day).
-- **Why no history before the base date:** screening showed that before late 2025 almost no Indian listed company reported AI revenue. Point-in-time, only 1–2 companies met the pure-tier rules at each review from June 2024 to June 2026, and Fractal Analytics was not listed until February 2026. Any 2024–2026 "backtest" with today's constituents would carry hindsight bias. That period is published instead as a **research finding** (the qualifying universe grew from 1 company to 8).
+- **Why no history before the base date:** screening showed that before late 2025 almost no Indian listed company reported AI revenue. Point-in-time, only 1–2 companies met the pure-tier rules at each review from June 2024 to December 2025 (3 in June 2026), and Fractal Analytics was not listed until February 2026. Any 2024–2026 "backtest" with today's constituents would carry hindsight bias. That period is published instead as a **research finding** (the qualifying universe grew from 2 companies, 1 of them pure-tier, in June 2024 to 8 at the base date; see the Universe growth sheet in the AI scores worksheet).
 - **Comparisons shown on the website** (all rebased to 1,000 on the base date): Nifty 50, Nifty IT, Nifty Smallcap 250, gold (Nippon India Gold ETF on NSE), the Global X Artificial Intelligence & Technology ETF (AIQ) and the Nasdaq-100. The two US series are converted to rupees and lag by one trading day, because US markets close after Indian ones.
 
 ## 4. Eligible universe (screening funnel)
@@ -206,6 +206,7 @@ Corporate actions are detected automatically every trading day (`src/corporate_a
 | 1.1 (draft) | October 2026 | Merged BAIX and BAIX-E into one tiered index (75% pure / 25% broad). Added the AI revenue definition rules (5.3), the disclosure-date rule, the broad-tier buffer and symbol-change handling. |
 | 1.2 (draft) | October 2026 | Base date 13 November 2026. Review cut-offs anchored to SEBI LODR results deadlines (30 May / 14 November). December 2026 review not held. |
 | **1.3** | **23 November 2026** | **Index live.** Base-date freeze and integrity check (3, 9). End-of-day statement (3). Size test uses the 6-month average and is calculated directly (4). AI spending and company names are not evidence (5.3). How estimates are made, with peer anchoring (5.6). Rule A pure-tier cap exception (7.3). Free-float and share-count procedures (7.4, 7.5). Automated corporate-action alarms (10). Data sources corrected to Yahoo Finance (11). Limitations expanded (12). Appendices A and B added. |
+| 1.4 | 1 December 2026 | Universe-growth figures in Section 3 corrected to match the AI scores worksheet (LatentView FY26 AI share of 28% was reported on 16 May 2026, before the June 2026 cut-off). No rule changes. |
 
 ---
 
