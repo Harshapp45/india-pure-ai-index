@@ -3,6 +3,7 @@
 **A rules-based index of Indian listed companies that earn revenue from AI.**
 
 📈 **Live index:** [harshapp45.github.io/india-pure-ai-index](https://harshapp45.github.io/india-pure-ai-index)
+
 📘 **Methodology:** [research/methodology.md](research/methodology.md)
 
 Base date **13 November 2026 = 1,000** · end-of-day · updated automatically every trading day
