@@ -2,7 +2,8 @@ name: Daily BAIX update
 
 on:
   schedule:
-    - cron: "0 13 * * 1-5"   # 13:00 UTC = 6:30 pm IST, Monday to Friday
+    - cron: "37 12 * * 1-5"   # 12:37 UTC = 6:07 pm IST, Mon-Fri (off the busy hour)
+    - cron: "37 1 * * 2-6"    # 01:37 UTC = 7:07 am IST next day: backup run, fills any gap
   workflow_dispatch:          # also lets you run it by hand
 
 permissions:
@@ -41,4 +42,9 @@ jobs:
             grep "ALARM" data/processed/corporate_actions.csv
             exit 1
           fi
-          echo "No corporate action alarms."
+          if [ -f data/processed/data_warnings.csv ]; then
+            echo "::error::Missing closing price - check data/processed/data_warnings.csv"
+            cat data/processed/data_warnings.csv
+            exit 1
+          fi
+          echo "No alarms."

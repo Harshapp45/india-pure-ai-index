@@ -40,7 +40,18 @@ def main(base_date, live=False):
         divisor = K / BASE_VALUE                         # makes the index = 1,000 on base date
         out_path = OUT_TEST
 
-    px = close.loc[base:, w.index].ffill()
+    raw = close.loc[base:, w.index]
+    if live:                                             # missing closing price = provisional level
+        gaps = [(d.date(), s) for d, row in raw.iterrows() for s in row.index[row.isna()]]
+        warn = Path("data/processed/data_warnings.csv")
+        if gaps:
+            lines = [f"ALARM,{d},{s},missing close - previous close used; level is provisional and is restated when the price arrives"
+                     for d, s in gaps]
+            warn.write_text("flag,date,symbol,note\n" + "\n".join(lines) + "\n")
+            print("\n".join(lines))
+        elif warn.exists():
+            warn.unlink()
+    px = raw.ffill()
     level = (px * index_shares).sum(axis=1) / divisor
 
     if live and abs(level.iloc[0] - BASE_VALUE) > 0.01:
