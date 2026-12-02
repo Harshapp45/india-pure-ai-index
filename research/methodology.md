@@ -1,6 +1,6 @@
 # Bharat AI Index (BAIX): Index Methodology
 
-**Version 1.4 · 1 December 2026**
+**Version 1.5 · 2 December 2026**
 Author: Harsha Patyal · Repository: github.com/Harshapp45/india-pure-ai-index · Live index: harshapp45.github.io/india-pure-ai-index
 
 > For research and educational purposes only. Not investment advice. The index is not affiliated with NSE, BSE or any index provider.
@@ -164,6 +164,7 @@ Index level(t) = Σ [ Price(i,t) × Index shares(i) ] / Divisor
 - **Integrity check:** every day the calculation confirms that the frozen index shares still give exactly 1,000 at the base-date close. If they do not (almost always a split or bonus adjusted backwards by the price source), calculation stops and nothing is published until a human has checked it.
 - **BAIX TR:** cash dividends are reinvested across the whole index on the ex-dividend date: TR(t) = TR(t−1) × [PR(t) + dividend points(t)] ÷ PR(t−1).
 - **Missing data:** a day on which no constituent has a closing price yet is skipped, never carried forward as a flat day. It is filled in by the next run.
+- **Provisional levels:** if some constituents have a closing price but others do not yet, the missing stocks use their previous close and the level is **provisional**. The gap is logged in `data/processed/data_warnings.csv` and raises an alarm. The level is restated automatically once the price arrives; the index runs each trading evening and again the next morning to catch late prices. Restatements are recorded in the version history.
 
 ## 10. Corporate actions and identifiers
 
@@ -207,6 +208,7 @@ Corporate actions are detected automatically every trading day (`src/corporate_a
 | 1.2 (draft) | October 2026 | Base date 13 November 2026. Review cut-offs anchored to SEBI LODR results deadlines (30 May / 14 November). December 2026 review not held. |
 | **1.3** | **23 November 2026** | **Index live.** Base-date freeze and integrity check (3, 9). End-of-day statement (3). Size test uses the 6-month average and is calculated directly (4). AI spending and company names are not evidence (5.3). How estimates are made, with peer anchoring (5.6). Rule A pure-tier cap exception (7.3). Free-float and share-count procedures (7.4, 7.5). Automated corporate-action alarms (10). Data sources corrected to Yahoo Finance (11). Limitations expanded (12). Appendices A and B added. |
 | 1.4 | 1 December 2026 | Universe-growth figures in Section 3 corrected to match the AI scores worksheet (LatentView FY26 AI share of 28% was reported on 16 May 2026, before the June 2026 cut-off). No rule changes. |
+| 1.5 | 2 December 2026 | Provisional-level rule for missing closing prices, with alarm and next-morning re-run (9). **Restatement:** 30 Nov 2026 level restated from 975.10 to 986.21; E2E's closing price was missing when the level was first calculated. |
 
 ---
 
