@@ -1,19 +1,19 @@
 {
  "mode": "LIVE",
  "base_date": "2026-11-13",
- "as_of": "2026-12-03",
- "level": 988.07,
- "level_tr": 988.07,
- "day_change_pct": 1.86,
+ "as_of": "2026-12-04",
+ "level": 980.53,
+ "level_tr": 980.53,
+ "day_change_pct": -0.76,
  "since_base_pct": {
-  "BAIX": -1.19,
-  "BAIX_TR": -1.19,
-  "NIFTY50": 2.0,
-  "NIFTYIT": 1.15,
-  "SMALLCAP250": 0.62,
-  "GOLD": -7.4,
-  "GLOBALAI": -4.92,
-  "NASDAQ100": -4.47
+  "BAIX": -1.95,
+  "BAIX_TR": -1.95,
+  "NIFTY50": 2.21,
+  "NIFTYIT": 3.11,
+  "SMALLCAP250": 0.36,
+  "GOLD": -8.35,
+  "GLOBALAI": -3.41,
+  "NASDAQ100": -3.14
  },
  "series": {
   "dates": [
@@ -30,7 +30,8 @@
    "2026-11-30",
    "2026-12-01",
    "2026-12-02",
-   "2026-12-03"
+   "2026-12-03",
+   "2026-12-04"
   ],
   "BAIX": [
    1000.0,
@@ -46,7 +47,8 @@
    986.21,
    982.1,
    970.01,
-   988.07
+   988.07,
+   980.53
   ],
   "BAIX_TR": [
    1000.0,
@@ -62,7 +64,8 @@
    986.21,
    982.1,
    970.01,
-   988.07
+   988.07,
+   980.53
   ],
   "NIFTY50": [
    1000.0,
@@ -78,7 +81,8 @@
    1040.02,
    1029.79,
    1020.91,
-   1020.05
+   1020.05,
+   1022.06
   ],
   "NIFTYIT": [
    1000.0,
@@ -94,7 +98,8 @@
    1047.37,
    1042.67,
    1019.29,
-   1011.46
+   1011.46,
+   1031.09
   ],
   "SMALLCAP250": [
    1000.0,
@@ -110,7 +115,8 @@
    1000.16,
    1008.83,
    1004.17,
-   1006.16
+   1006.16,
+   1003.63
   ],
   "GOLD": [
    1000.0,
@@ -126,7 +132,8 @@
    915.2,
    916.9,
    913.41,
-   926.01
+   926.01,
+   916.45
   ],
   "GLOBALAI": [
    1000.0,
@@ -142,7 +149,8 @@
    920.17,
    938.7,
    951.14,
-   950.79
+   950.79,
+   965.87
   ],
   "NASDAQ100": [
    1000.0,
@@ -158,7 +166,8 @@
    932.17,
    949.49,
    958.1,
-   955.31
+   955.31,
+   968.6
   ]
  },
  "constituents": [
@@ -167,49 +176,49 @@
    "name": "E2E Networks",
    "tier": "pure",
    "ai_score": 0.5,
-   "weight_pct": 23.82
+   "weight_pct": 23.12
   },
   {
    "symbol": "NETWEB",
    "name": "Netweb Technologies",
    "tier": "pure",
    "ai_score": 1.0,
-   "weight_pct": 27.0
+   "weight_pct": 26.76
   },
   {
    "symbol": "LATENTVIEW",
    "name": "LatentView Analytics",
    "tier": "pure",
    "ai_score": 0.5,
-   "weight_pct": 23.5
+   "weight_pct": 23.68
   },
   {
    "symbol": "INFY",
    "name": "Infosys",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 12.09
+   "weight_pct": 12.38
   },
   {
    "symbol": "TCS",
    "name": "Tata Consultancy Services",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 7.68
+   "weight_pct": 7.88
   },
   {
    "symbol": "HCLTECH",
    "name": "HCL Technologies",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 4.39
+   "weight_pct": 4.62
   },
   {
    "symbol": "LTM",
    "name": "LTM (formerly LTIMindtree)",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 1.16
+   "weight_pct": 1.19
   },
   {
    "symbol": "FRACTAL",
