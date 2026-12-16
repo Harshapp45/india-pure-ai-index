@@ -2,16 +2,16 @@
  "mode": "LIVE",
  "base_date": "2026-11-13",
  "as_of": "2026-12-16",
- "level": 944.97,
- "level_tr": 944.97,
- "day_change_pct": -1.76,
+ "level": 937.58,
+ "level_tr": 937.58,
+ "day_change_pct": -2.53,
  "since_base_pct": {
-  "BAIX": -5.5,
-  "BAIX_TR": -5.5,
-  "NIFTY50": 2.53,
-  "NIFTYIT": 3.26,
-  "SMALLCAP250": 0.25,
-  "GOLD": -8.18,
+  "BAIX": -6.24,
+  "BAIX_TR": -6.24,
+  "NIFTY50": 2.08,
+  "NIFTYIT": 3.19,
+  "SMALLCAP250": -0.02,
+  "GOLD": -8.53,
   "GLOBALAI": -9.21,
   "NASDAQ100": -9.75
  },
@@ -64,7 +64,7 @@
    974.87,
    957.58,
    961.89,
-   944.97
+   937.58
   ],
   "BAIX_TR": [
    1000.0,
@@ -89,7 +89,7 @@
    974.87,
    957.58,
    961.89,
-   944.97
+   937.58
   ],
   "NIFTY50": [
    1000.0,
@@ -114,7 +114,7 @@
    1030.92,
    1031.31,
    1030.08,
-   1025.27
+   1020.78
   ],
   "NIFTYIT": [
    1000.0,
@@ -139,7 +139,7 @@
    1070.79,
    1062.83,
    1060.63,
-   1032.64
+   1031.9
   ],
   "SMALLCAP250": [
    1000.0,
@@ -164,7 +164,7 @@
    1008.16,
    1007.71,
    1005.41,
-   1002.54
+   999.8
   ],
   "GOLD": [
    1000.0,
@@ -189,7 +189,7 @@
    932.62,
    921.9,
    923.78,
-   918.24
+   914.66
   ],
   "GLOBALAI": [
    1000.0,
@@ -248,42 +248,42 @@
    "name": "E2E Networks",
    "tier": "pure",
    "ai_score": 0.5,
-   "weight_pct": 21.02
+   "weight_pct": 20.72
   },
   {
    "symbol": "NETWEB",
    "name": "Netweb Technologies",
    "tier": "pure",
    "ai_score": 1.0,
-   "weight_pct": 27.53
+   "weight_pct": 27.77
   },
   {
    "symbol": "LATENTVIEW",
    "name": "LatentView Analytics",
    "tier": "pure",
    "ai_score": 0.5,
-   "weight_pct": 24.28
+   "weight_pct": 24.18
   },
   {
    "symbol": "INFY",
    "name": "Infosys",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 12.35
+   "weight_pct": 12.47
   },
   {
    "symbol": "TCS",
    "name": "Tata Consultancy Services",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 8.29
+   "weight_pct": 8.3
   },
   {
    "symbol": "HCLTECH",
    "name": "HCL Technologies",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 4.9
+   "weight_pct": 4.91
   },
   {
    "symbol": "LTM",
@@ -297,7 +297,7 @@
    "name": "Fractal Analytics",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 0.38
+   "weight_pct": 0.39
   }
  ]
 }
