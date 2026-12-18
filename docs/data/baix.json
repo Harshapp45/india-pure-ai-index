@@ -2,16 +2,16 @@
  "mode": "LIVE",
  "base_date": "2026-11-13",
  "as_of": "2026-12-18",
- "level": 941.65,
- "level_tr": 941.65,
+ "level": 941.7,
+ "level_tr": 941.7,
  "day_change_pct": 1.18,
  "since_base_pct": {
-  "BAIX": -5.84,
-  "BAIX_TR": -5.84,
-  "NIFTY50": 2.39,
-  "NIFTYIT": 1.87,
-  "SMALLCAP250": 0.79,
-  "GOLD": -8.11,
+  "BAIX": -5.83,
+  "BAIX_TR": -5.83,
+  "NIFTY50": 2.32,
+  "NIFTYIT": 2.38,
+  "SMALLCAP250": 1.25,
+  "GOLD": -8.51,
   "GLOBALAI": -3.93,
   "NASDAQ100": -4.78
  },
@@ -68,7 +68,7 @@
    961.89,
    937.58,
    930.7,
-   941.65
+   941.7
   ],
   "BAIX_TR": [
    1000.0,
@@ -95,7 +95,7 @@
    961.89,
    937.58,
    930.7,
-   941.65
+   941.7
   ],
   "NIFTY50": [
    1000.0,
@@ -122,7 +122,7 @@
    1030.08,
    1020.78,
    1020.52,
-   1023.9
+   1023.24
   ],
   "NIFTYIT": [
    1000.0,
@@ -149,7 +149,7 @@
    1060.63,
    1031.9,
    1010.25,
-   1018.69
+   1023.85
   ],
   "SMALLCAP250": [
    1000.0,
@@ -176,7 +176,7 @@
    1005.41,
    999.8,
    1005.86,
-   1007.93
+   1012.46
   ],
   "GOLD": [
    1000.0,
@@ -203,7 +203,7 @@
    923.78,
    914.66,
    920.74,
-   918.86
+   914.93
   ],
   "GLOBALAI": [
    1000.0,
@@ -266,42 +266,42 @@
    "name": "E2E Networks",
    "tier": "pure",
    "ai_score": 0.5,
-   "weight_pct": 21.33
+   "weight_pct": 21.32
   },
   {
    "symbol": "NETWEB",
    "name": "Netweb Technologies",
    "tier": "pure",
    "ai_score": 1.0,
-   "weight_pct": 28.48
+   "weight_pct": 28.54
   },
   {
    "symbol": "LATENTVIEW",
    "name": "LatentView Analytics",
    "tier": "pure",
    "ai_score": 0.5,
-   "weight_pct": 23.49
+   "weight_pct": 23.42
   },
   {
    "symbol": "INFY",
    "name": "Infosys",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 12.19
+   "weight_pct": 12.1
   },
   {
    "symbol": "TCS",
    "name": "Tata Consultancy Services",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 8.11
+   "weight_pct": 8.19
   },
   {
    "symbol": "HCLTECH",
    "name": "HCL Technologies",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 4.8
+   "weight_pct": 4.83
   },
   {
    "symbol": "LTM",
