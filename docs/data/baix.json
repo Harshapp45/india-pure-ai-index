@@ -2,16 +2,16 @@
  "mode": "LIVE",
  "base_date": "2026-11-13",
  "as_of": "2026-12-22",
- "level": 919.92,
- "level_tr": 919.92,
- "day_change_pct": -2.65,
+ "level": 926.73,
+ "level_tr": 926.73,
+ "day_change_pct": -1.93,
  "since_base_pct": {
-  "BAIX": -8.01,
-  "BAIX_TR": -8.01,
-  "NIFTY50": 0.63,
-  "NIFTYIT": 1.46,
-  "SMALLCAP250": -1.09,
-  "GOLD": -9.57,
+  "BAIX": -7.33,
+  "BAIX_TR": -7.33,
+  "NIFTY50": 1.28,
+  "NIFTYIT": 2.63,
+  "SMALLCAP250": -0.7,
+  "GOLD": -9.51,
   "GLOBALAI": -1.37,
   "NASDAQ100": -2.85
  },
@@ -72,7 +72,7 @@
    930.7,
    941.7,
    944.99,
-   919.92
+   926.73
   ],
   "BAIX_TR": [
    1000.0,
@@ -101,7 +101,7 @@
    930.7,
    941.7,
    944.99,
-   919.92
+   926.73
   ],
   "NIFTY50": [
    1000.0,
@@ -130,7 +130,7 @@
    1020.52,
    1023.24,
    1016.63,
-   1006.32
+   1012.76
   ],
   "NIFTYIT": [
    1000.0,
@@ -159,7 +159,7 @@
    1010.25,
    1023.85,
    1025.39,
-   1014.62
+   1026.34
   ],
   "SMALLCAP250": [
    1000.0,
@@ -188,7 +188,7 @@
    1005.86,
    1012.46,
    1003.41,
-   989.06
+   993.03
   ],
   "GOLD": [
    1000.0,
@@ -217,7 +217,7 @@
    920.74,
    914.93,
    915.02,
-   904.3
+   904.92
   ],
   "GLOBALAI": [
    1000.0,
@@ -284,42 +284,42 @@
    "name": "E2E Networks",
    "tier": "pure",
    "ai_score": 0.5,
-   "weight_pct": 21.25
+   "weight_pct": 21.03
   },
   {
    "symbol": "NETWEB",
    "name": "Netweb Technologies",
    "tier": "pure",
    "ai_score": 1.0,
-   "weight_pct": 28.29
+   "weight_pct": 28.2
   },
   {
    "symbol": "LATENTVIEW",
    "name": "LatentView Analytics",
    "tier": "pure",
    "ai_score": 0.5,
-   "weight_pct": 23.22
+   "weight_pct": 23.43
   },
   {
    "symbol": "INFY",
    "name": "Infosys",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 12.48
+   "weight_pct": 12.51
   },
   {
    "symbol": "TCS",
    "name": "Tata Consultancy Services",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 8.26
+   "weight_pct": 8.3
   },
   {
    "symbol": "HCLTECH",
    "name": "HCL Technologies",
    "tier": "broad",
    "ai_score": 0.25,
-   "weight_pct": 4.87
+   "weight_pct": 4.9
   },
   {
    "symbol": "LTM",
