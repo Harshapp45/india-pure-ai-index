@@ -37,6 +37,9 @@ def main():
     close = data["Close"].rename(columns=names)
     adj = data["Adj Close"].rename(columns=names)
     vol = data["Volume"].rename(columns=names)                       # shares traded on NSE each day
+    opn = data["Open"].rename(columns=names)                         # open/high/low: for the candlestick chart only
+    high = data["High"].rename(columns=names)
+    low = data["Low"].rename(columns=names)
 
     # Yahoo sometimes returns nothing for one ticker in a batch: try those once more on their own
     for name, t in tickers.items():
@@ -48,6 +51,7 @@ def main():
                 one.columns = one.columns.get_level_values(0)
             if not one.empty:
                 close[name], adj[name], vol[name] = one["Close"], one["Adj Close"], one["Volume"]
+                opn[name], high[name], low[name] = one["Open"], one["High"], one["Low"]
                 print(f"  retry worked for {name}")
         except Exception as e:
             print(f"  retry failed for {name}: {e}")
@@ -55,6 +59,9 @@ def main():
     close = keep_old(close, "close.csv")
     adj = keep_old(adj, "adj_close.csv")
     keep_old(vol, "volume.csv")
+    keep_old(opn, "open.csv")
+    keep_old(high, "high.csv")
+    keep_old(low, "low.csv")
 
     print(f"Saved {len(close)} days, {close.index.min().date()} to {close.index.max().date()}")
     for name in tickers:

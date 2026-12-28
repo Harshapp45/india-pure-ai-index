@@ -38,6 +38,14 @@ def main():
             for r in w.itertuples()
         ],
     }
+    ohlc = Path("data/processed/ohlc_LIVE.csv")              # candlestick chart (display only)
+    if ohlc.exists():
+        oh = pd.read_csv(ohlc, parse_dates=["date"]).set_index("date").reindex(lv.date)
+        data["ohlc"] = {}
+        for k in ("BAIX", "NIFTY50"):
+            cols = [f"{k}_{x}" for x in "OHLC"]
+            if all(c in oh for c in cols) and oh[cols].notna().all().all():
+                data["ohlc"][k] = oh[cols].round(2).values.tolist()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1))
     print(f"Wrote {OUT}: BAIX {data['level']} on {data['as_of']} ({MODE}), "
