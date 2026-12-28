@@ -53,6 +53,7 @@
   .legend .day { white-space:nowrap; }
   .legend .day .sw { display:inline-block; margin-right:6px; vertical-align:-1px; }
   .seg button { white-space:nowrap; }
+  .seg[hidden] { display:none; }
   #cmp-pick { max-width:100%; overflow-x:auto; }
   .chartbox { position:relative; height:380px; }
   .chart-note { margin:8px 0 0; font-size:13px; color:var(--muted); }
@@ -95,10 +96,18 @@
   <section class="card">
     <div class="chart-head">
       <div>
-        <h2>Bharat AI Index</h2>
+        <h2 id="maintitle">Bharat AI Index</h2>
         <p class="sub" id="chartsub" style="margin:0">Index level, base 1,000.</p>
       </div>
       <div class="controls">
+        <div class="seg" role="group" aria-label="Chart style" id="seg-style" hidden>
+          <button type="button" data-style="line">Line</button>
+          <button type="button" data-style="candle" aria-pressed="true">Candles</button>
+        </div>
+        <div class="seg" role="group" aria-label="Which index" id="seg-which" hidden>
+          <button type="button" data-which="BAIX" aria-pressed="true">BAIX</button>
+          <button type="button" data-which="NIFTY50">Nifty 50</button>
+        </div>
         <div class="seg" role="group" aria-label="Time range" data-for="main">
           <button type="button" data-range="1">1M</button>
           <button type="button" data-range="3">3M</button>
@@ -108,7 +117,7 @@
     </div>
     <div class="legend" id="legend-main" aria-live="polite"></div>
     <div class="chartbox" id="chart-main" role="img" aria-label="Chart of the Bharat AI Index level"></div>
-    <p class="chart-note">Bars along the bottom show the daily change. Hover or drag across the chart to read values.</p>
+    <p class="chart-note" id="mainnote">Bars along the bottom show the daily change. Hover or drag across the chart to read values.</p>
   </section>
 
   <section class="card">
@@ -212,37 +221,87 @@ function drawCharts(d, labels) {
   const idx = new Map(dates.map((t, i) => [t, i]));
   const accent = css("--accent"), up = css("--up"), down = css("--down");
 
-  // ---------- Chart 1: BAIX on its own ----------
+  // ---------- Chart 1: BAIX on its own (line or candles) ----------
   const main = baseChart(document.getElementById("chart-main"), LC);
   main.applyOptions({ localization: { locale: "en-IN", dateFormat: "dd MMM yyyy", priceFormatter: money },
                       rightPriceScale: { scaleMargins: { top: 0.08, bottom: 0.24 } } });
   const area = main.addAreaSeries({ lineColor: accent, lineWidth: 2.5, topColor: rgba(accent, .28),
                                     bottomColor: rgba(accent, 0), priceLineVisible: false, crosshairMarkerRadius: 4 });
   area.setData(dates.map((t, i) => ({ time: t, value: b[i] })));
-  area.createPriceLine({ price: 1000, color: css("--muted"), lineWidth: 1, lineStyle: LC.LineStyle.Dashed,
-                         axisLabelVisible: true, title: "Base 1,000" });
+  const candles = main.addCandlestickSeries({ upColor: up, downColor: down, borderVisible: false,
+                                              wickUpColor: up, wickDownColor: down, priceLineVisible: false });
+  const baseLine = { price: 1000, color: css("--muted"), lineWidth: 1, lineStyle: LC.LineStyle.Dashed,
+                     axisLabelVisible: true, title: "Base 1,000" };
+  area.createPriceLine(baseLine);
+  candles.createPriceLine(baseLine);
   const bars = main.addHistogramSeries({ priceScaleId: "chg", priceLineVisible: false, lastValueVisible: false,
                                          priceFormat: { type: "custom", formatter: v => v.toFixed(2) + "%" } });
   main.priceScale("chg").applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
-  const dayChg = i => i > 0 ? (b[i] / b[i - 1] - 1) * 100 : undefined;
-  bars.setData(dates.slice(1).map((t, j) => { const v = dayChg(j + 1);
-    return { time: t, value: v, color: rgba(v >= 0 ? up : down, .55) }; }));
+
+  // Candles exist only once the robot has saved open/high/low prices; until then the page stays a line chart.
+  const ohlc = d.ohlc || {};
+  const hasCandles = !!ohlc.BAIX;
+  let style = hasCandles ? "candle" : "line", which = "BAIX";
+  const closesOf = k => k === "BAIX" ? b : ohlc[k].map(r => r[3]);
+  const NOTE_LINE = "Bars along the bottom show the daily change. Hover or drag across the chart to read values.";
+  const NOTE_CANDLE = "Each candle is one trading day: open and close are exact. The high/low wicks for BAIX are approximate: " +
+    "they add up the 8 stocks' own daily highs and lows, which do not all happen at the same minute, so the true range is " +
+    "usually a little narrower. Nifty 50 candles use NSE's published prices, rebased so both start at 1,000 on the base date.";
 
   const lm = document.getElementById("legend-main");
-  lm.innerHTML = `<span class="date" id="m-date"></span>
-    <span class="day"><span class="nm">Close</span> <span class="val" id="m-close"></span></span>
-    <span class="day"><span class="nm">Day</span> <span class="val" id="m-day"></span></span>
-    <span class="day"><span class="nm">Since base</span> <span class="val" id="m-base"></span></span>`;
   const setVal = (id, v) => { const e = document.getElementById(id);
     e.textContent = v === undefined ? "–" : pct(v); e.className = "val " + (v === undefined ? "" : v >= 0 ? "up" : "down"); };
+  let cl = b;
+  const dayChg = i => i > 0 ? (cl[i] / cl[i - 1] - 1) * 100 : undefined;
+
   function showMain(t) {
     const i = idx.has(t) ? idx.get(t) : n - 1;
     document.getElementById("m-date").textContent = fmtDate(dates[i]);
-    document.getElementById("m-close").textContent = money(b[i]);
+    if (style === "candle") {
+      const [o, h, l, c] = ohlc[which][i];
+      ["o", "h", "l", "c"].forEach((x, j) => document.getElementById("m-" + x).textContent = money([o, h, l, c][j]));
+    } else {
+      document.getElementById("m-close").textContent = money(cl[i]);
+    }
     setVal("m-day", dayChg(i));
-    setVal("m-base", (b[i] / 1000 - 1) * 100);
+    setVal("m-base", (cl[i] / 1000 - 1) * 100);
   }
-  showMain(null);
+
+  function render() {
+    const range = main.timeScale().getVisibleLogicalRange();
+    cl = closesOf(which);
+    area.applyOptions({ visible: style === "line" });
+    candles.applyOptions({ visible: style === "candle" });
+    if (style === "candle")
+      candles.setData(dates.map((t, i) => { const [o, h, l, c] = ohlc[which][i];
+        return { time: t, open: o, high: h, low: l, close: c }; }));
+    bars.setData(dates.slice(1).map((t, j) => { const v = dayChg(j + 1);
+      return { time: t, value: v, color: rgba(v >= 0 ? up : down, .55) }; }));
+    const nm = which === "BAIX" ? "Bharat AI Index" : "Nifty 50 (rebased to 1,000)";
+    document.getElementById("maintitle").textContent = style === "candle" ? nm : "Bharat AI Index";
+    document.getElementById("seg-which").hidden = style !== "candle";
+    document.getElementById("mainnote").textContent = style === "candle" ? NOTE_CANDLE : NOTE_LINE;
+    lm.innerHTML = `<span class="date" id="m-date"></span>` + (style === "candle"
+      ? ["O", "H", "L", "C"].map(x => `<span class="day"><span class="nm">${x}</span> <span class="val" id="m-${x.toLowerCase()}"></span></span>`).join("")
+      : `<span class="day"><span class="nm">Close</span> <span class="val" id="m-close"></span></span>`) +
+      `<span class="day"><span class="nm">Day</span> <span class="val" id="m-day"></span></span>
+       <span class="day"><span class="nm">Since base</span> <span class="val" id="m-base"></span></span>`;
+    showMain(null);
+    if (range) main.timeScale().setVisibleLogicalRange(range);
+  }
+
+  if (hasCandles) {
+    document.getElementById("seg-style").hidden = false;
+    if (!ohlc.NIFTY50) document.querySelector('[data-which="NIFTY50"]').remove();
+    const pick = (sel, attr, set) => document.querySelectorAll(sel).forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(sel).forEach(x => x.setAttribute("aria-pressed", x === btn));
+      set(btn.dataset[attr]); render();
+    }));
+    pick("#seg-style button", "style", v => { style = v; if (v === "line") which = "BAIX";
+      document.querySelectorAll("#seg-which button").forEach(x => x.setAttribute("aria-pressed", x.dataset.which === which)); });
+    pick("#seg-which button", "which", v => { which = v; });
+  }
+  render();
   main.subscribeCrosshairMove(p => showMain(p && p.time ? p.time : null));
   wireRange("main", main, dates);
   main.timeScale().fitContent();
