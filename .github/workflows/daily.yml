@@ -24,6 +24,9 @@ jobs:
         continue-on-error: true     # a problem here must never stop the index update
       - name: BAIX (LIVE, frozen base date 13 Nov 2026)
         run: python src/index_level.py 2026-11-13 live
+      - name: Candlestick data (display only, never changes the index)
+        run: python src/ohlc.py 2026-11-13
+        continue-on-error: true     # a problem here must never stop the index update
       - name: Corporate actions check (splits, special dividends, suspensions)
         run: python src/corporate_actions.py 2026-11-13
         continue-on-error: true     # a problem here must never stop the index update
