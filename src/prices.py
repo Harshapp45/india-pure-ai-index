@@ -30,7 +30,12 @@ def keep_old(new, name):
     path = OUT / name
     new = drop_unfinished_day(new)
     if path.exists():
-        old = pd.read_csv(path, index_col=0, parse_dates=True)
+        old = pd.read_csv(path, index_col=0, parse_dates=True, float_precision="round_trip")
+        # Yahoo re-sends past prices with tiny rounding wobbles (7th digit). Keep the saved value unless it
+        # really changed (more than 0.001%), so each run only records genuine changes.
+        rows, cols = new.index.intersection(old.index), new.columns.intersection(old.columns)
+        n, o = new.loc[rows, cols], old.loc[rows, cols]
+        new.loc[rows, cols] = n.mask((n - o).abs() <= 1e-5 * o.abs(), o)
         new = new.combine_first(old)          # today's values win; anything missing comes from before
     # A day where no stock has a price yet (Yahoo has not published the close) is dropped, never copied
     # forward as a fake flat day. The next run picks the day up once the data exists.
