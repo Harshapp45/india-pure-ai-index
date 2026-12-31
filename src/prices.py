@@ -1,4 +1,5 @@
 """BAIX - download daily closing prices for candidates and benchmarks."""
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import pandas as pd
 
@@ -11,17 +12,30 @@ GLOBAL = {"GLOBALAI": "AIQ",             # Global X Artificial Intelligence & Te
 FX = "INR=X"                              # US dollar in rupees
 START = "2024-06-01"
 OUT = Path("data/raw/prices")
+IST = timezone(timedelta(hours=5, minutes=30))
+FINAL_HOUR = 16                           # NSE closes 15:30 IST; a run before 16:00 IST must not save today's prices
+
+
+def drop_unfinished_day(df):
+    """If the robot runs during market hours (GitHub sometimes starts a backup run hours late),
+    Yahoo's 'today' row is a live intraday price, not the close. Never save it."""
+    now = datetime.now(IST)
+    if now.hour < FINAL_HOUR:
+        df = df[df.index.normalize() != pd.Timestamp(now.date())]
+    return df
 
 
 def keep_old(new, name):
     """Fill gaps in today's download from the last good file, so one failed ticker never wipes its history."""
     path = OUT / name
+    new = drop_unfinished_day(new)
     if path.exists():
         old = pd.read_csv(path, index_col=0, parse_dates=True)
         new = new.combine_first(old)          # today's values win; anything missing comes from before
     # A day where no stock has a price yet (Yahoo has not published the close) is dropped, never copied
     # forward as a fake flat day. The next run picks the day up once the data exists.
     new = new.dropna(how="all", subset=[c for c in CANDIDATES if c in new])
+    new = drop_unfinished_day(new)
     new.to_csv(path)
     return new
 
